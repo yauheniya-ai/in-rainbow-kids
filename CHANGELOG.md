@@ -11,7 +11,10 @@
   near-horizontal stems are exactly straight.
 - Tracing style is now its own family (name ID 1 "In Rainbow Kids Tracing",
   style "Regular") so that it can be installed and published independently.
-- Vertical metrics: hhea = typo (950 / −350), win 950 / 350, USE_TYPO_METRICS set.
+- Vertical metrics: hhea = typo = win ascent 1000 / descent −350, USE_TYPO_METRICS set (room for accents on capitals).
+- Complete GF Latin Core coverage (324 characters): 139 accented letters, Æ Œ Ð Þ Ø Ł Đ Ħ ı ȷ ẞ æ œ ð þ ø ł đ ħ, symbols ¢ £ ¥ § ¶ © ® ™ ª º ¡ ¿ · •, spacing and combining accents, dotted circle.
+- Added `mark` GPOS positioning, GDEF classes and a `ccmp` rule for dotless i / j under accents.
+- Redesigned `g` (straight stem, hook tail) and `k` (vertical stem, both arms from the stem).
 - Added `gasp`, `prep` and `meta` tables; embedding is unrestricted (fsType 0).
 - Editable UFO sources and build scripts added; WOFF2 files provided.
 

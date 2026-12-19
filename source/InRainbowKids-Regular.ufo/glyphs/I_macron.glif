@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Imacron" format="2">
+  <advance width="244"/>
+  <unicode hex="012A"/>
+  <outline>
+    <component base="I" xOffset="25.0"/>
+    <component base="uni0304" xOffset="122.0" yOffset="300"/>
+  </outline>
+</glyph>

@@ -50,16 +50,17 @@ Open [`specimen/index.html`](specimen/index.html) in a browser. It previews both
 
 ## Character coverage
 
-Each font contains 125 characters:
+Each font contains 324 encoded characters and covers the Google Fonts **GF Latin Core** glyph set:
 
-- Letters: A–Z, a–z, Ä Ö Ü ä ö ü ß
+- Letters: A–Z, a–z, 139 precomposed accented letters (Á À Â Ã Å Ä Ç Č Ğ Ł Ń Ő Š Ž ...) and the special letters Æ æ Œ œ Ð ð Đ đ Ħ ħ Ł ł Ø ø Þ þ ı ȷ ẞ ß
 - Digits: 0–9
 - ASCII punctuation and symbols: `! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~`
-- Typographic punctuation: – — ‘ ’ ‚ “ ” „ … « » ‹ ›
-- Mathematical operators and symbols: `+ − = < > ± × ÷ ≠ ≤ ≥`, `°`, `€`
-- Space and no-break space
+- Typographic punctuation: – — ‘ ’ ‚ “ ” „ … « » ‹ › ¡ ¿ · •
+- Mathematical operators and symbols: `+ − = < > ± × ÷ ≠ ≤ ≥`, `° ¢ £ ¥ € § ¶ © ® ™ ª º`
+- Spacing accents (` ´ ˆ ˇ ˘ ¯ ˜ ˚ ˝ ˙ ¨ ¸ ˛) and combining marks (U+0300 range), positioned with GPOS `mark` anchors; a `ccmp` rule swaps i / j for the dotless forms under accents
+- Dotted circle (U+25CC), space and no-break space
 
-This covers everyday English and German text. Accented letters beyond Ä Ö Ü, other currency symbols and further languages are not yet included.
+This covers English, German and most Latin-script European languages.
 
 ## Building from source
 

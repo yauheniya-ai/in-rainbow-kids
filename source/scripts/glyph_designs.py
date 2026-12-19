@@ -25,44 +25,60 @@ Point = tuple
 
 
 class Glyph:
-    """A glyph made of stroked pieces and filled dots.
+    """A glyph made of stroked pieces, filled dots and filled discs.
 
-    pieces: list of (points, closed)
+    pieces: list of (points, closed[, n]) - ``n`` optionally forces the number
+            of intervals (dots = n, or n + 1 for open pieces) in Tracing
     dots:   list of (x, y_regular, y_tracing)
+    discs:  list of (x, y, radius) - solid in Regular, a ring of dots in Tracing
+    mind:   minimum distance between Tracing dots of different pieces
     """
 
-    def __init__(self, pieces=None, dots=None):
+    def __init__(self, pieces=None, dots=None, discs=None, mind=20):
         self.pieces = list(pieces or [])
         self.dots = list(dots or [])
+        self.discs = list(discs or [])
+        self.mind = mind
 
     def mapped(self, fn):
-        g = Glyph()
-        g.pieces = [([fn(*p) for p in pts], closed) for pts, closed in self.pieces]
+        g = Glyph(mind=self.mind)
+        g.pieces = [([fn(*p) for p in pc[0]], *pc[1:]) for pc in self.pieces]
         g.dots = [(*fn(x, y), fn(x, ty)[1]) for x, y, ty in self.dots]
+        g.discs = [(*fn(x, y), r) for x, y, r in self.discs]
         return g
 
     def merged(self, other, dx=0, dy=0):
-        g = Glyph(self.pieces, self.dots)
-        for pts, closed in other.pieces:
-            g.pieces.append(([(x + dx, y + dy) for x, y in pts], closed))
+        g = Glyph(self.pieces, self.dots, self.discs, self.mind)
+        for pc in other.pieces:
+            g.pieces.append(([(x + dx, y + dy) for x, y in pc[0]], *pc[1:]))
         for x, y, ty in other.dots:
             g.dots.append((x + dx, y + dy, ty + dy))
+        for x, y, r in other.discs:
+            g.discs.append((x + dx, y + dy, r))
         return g
 
+    def shifted(self, dx=0, dy=0):
+        return Glyph(mind=self.mind).merged(self, dx, dy)
+
     def points(self):
-        pts = [p for piece, _ in self.pieces for p in piece]
+        pts = [p for pc in self.pieces for p in pc[0]]
         pts += [(x, y) for x, y, _ in self.dots]
+        pts += [(x, y) for x, y, _ in self.discs]
         return pts
 
 
 # ---------------------------------------------------------------- primitives
-def P(*pts):
+def _pc(pts, closed, n=None):
+    return (pts, closed) if n is None else (pts, closed, n)
+
+
+def P(*pts, n=None):
     """Open piece through the given points."""
-    return (list(pts), False)
+    return _pc(list(pts), False, n)
 
 
-def line(x0, y0, x1, y1):
-    return ([(x0, y0), (x1, y1)], False)
+def line(x0, y0, x1, y1, n=None):
+    return _pc([(x0, y0), (x1, y1)], False, n)
 
 
 def arc_pts(cx, cy, rx, ry, a0, a1, step=5.0):
@@ -74,13 +90,13 @@ def arc_pts(cx, cy, rx, ry, a0, a1, step=5.0):
     return pts
 
 
-def arc(cx, cy, rx, ry, a0, a1):
-    return (arc_pts(cx, cy, rx, ry, a0, a1), False)
+def arc(cx, cy, rx, ry, a0, a1, n=None):
+    return _pc(arc_pts(cx, cy, rx, ry, a0, a1), False, n)
 
 
-def ring(cx, cy, rx, ry=None):
+def ring(cx, cy, rx, ry=None, n=None):
     ry = rx if ry is None else ry
-    return (arc_pts(cx, cy, rx, ry, 0, 360 - 360 / 72, step=5.0), True)
+    return _pc(arc_pts(cx, cy, rx, ry, 0, 360 - 360 / 72, step=5.0), True, n)
 
 
 def spline_pts(pts, samples=16):
@@ -116,8 +132,8 @@ def spline_pts(pts, samples=16):
     return out
 
 
-def spline(*pts):
-    return (spline_pts(list(pts)), False)
+def spline(*pts, n=None):
+    return _pc(spline_pts(list(pts)), False, n)
 
 
 def dot(x, y, ty=None):
@@ -238,7 +254,7 @@ def design():
     g[0x5C] = mirror_x(g[0x2F])  # \
     g[0x5E] = Glyph([P((0, 470), (140, CAP)), P((140, CAP), (280, 470))])  # ^
     g[0x5F] = Glyph([line(0, -110, 480, -110)])  # _
-    g[0x60] = Glyph([line(0, 790, 100, 640)])  # `
+    g[0x60] = MARKS_DESIGN["grave"].shifted(0, SPACING_REF)  # `
     brace = spline(
         (120, 780), (60, 735), (55, 640), (55, 450), (0, 325), (55, 200),
         (55, 10), (60, -85), (120, -130),
@@ -247,7 +263,7 @@ def design():
     g[0x7C] = Glyph([line(0, 770, 0, -150)])  # |
     g[0x7D] = mirror_x(g[0x7B])  # }
     wave = [(x, AX + 65 * math.sin(2 * math.pi * x / 360.0)) for x in range(0, 361, 10)]
-    g[0x7E] = Glyph([(wave, False)])  # ~
+    g[0x7E] = Glyph([_pc(wave, False)])  # ~
 
     # Typographic punctuation ------------------------------------------
     g[0x2013] = Glyph([line(0, DASH, 380, DASH)])  # en dash
@@ -312,7 +328,215 @@ def design():
     g[0x2265] = Glyph(  # greater-or-equal
         chevron(260, 440, 110, 260, left=False) + [line(0, 190, 260, 190)]
     )
+
+    # Currency and other symbols ----------------------------------------
+    g[0xA2] = Glyph(  # cent
+        [arc(215, 345, 200, 300, 40, 320), line(215, 740, 215, 560), line(215, 130, 215, -50)],
+        mind=45,
+    )
+    g[0xA3] = Glyph(  # pound
+        [
+            _pc(arc_pts(235, 590, 150, 160, 15, 180) + [(85, 0), (390, 0)], False),
+            line(0, 330, 260, 330),
+        ],
+        mind=45,
+    )
+    g[0xA5] = Glyph(  # yen
+        [
+            P((0, CAP), (170, 400), (340, CAP)),
+            line(170, 400, 170, 0),
+            line(10, 260, 330, 260),
+            line(10, 150, 330, 150),
+        ],
+        mind=45,
+    )
+    s_one = Glyph([s_curve(150, 130, CAP, 300)])
+    g[0xA7] = s_one.merged(rot180(s_one, 150, 375))  # section
+    g[0xA7].mind = 45
+    g[0xB6] = Glyph(  # pilcrow
+        [
+            arc(210, 565, 160, 185, 90, 270),
+            line(210, CAP, 210, 0, n=8),
+            line(330, CAP, 330, 0, n=8),
+            line(210, CAP, 330, CAP, n=1),
+        ],
+        mind=45,
+    )
+    g[0xA9] = Glyph([ring(290, 330, 280), arc(290, 330, 115, 120, 45, 315)], mind=45)  # (c)
+    g[0xAE] = Glyph(  # (r)
+        [
+            ring(290, 330, 280),
+            line(250, 215, 250, 445, n=2),
+            _pc([(250, 445), (295, 445)] + arc_pts(295, 400, 45, 45, 90, -90) + [(250, 355)], False),
+            line(285, 355, 335, 215, n=1),
+        ],
+        mind=45,
+    )
+    g[0x2122] = Glyph(  # trade mark
+        [
+            line(0, CAP, 170, CAP, n=2),
+            line(85, CAP, 85, 530, n=2),
+            P((235, 530), (235, CAP), (335, 620), (435, CAP), (435, 530)),
+        ],
+        mind=45,
+    )
+    g[0xAA] = Glyph(  # feminine ordinal
+        [ring(0, 640, 85), line(85, 735, 85, 545, n=2), line(-100, 470, 95, 470, n=2)],
+        mind=45,
+    )
+    g[0xBA] = Glyph([ring(0, 640, 85), line(-100, 470, 95, 470, n=2)], mind=45)  # masculine
+    g[0xA1] = rot180(g[0x21], 0, 375)  # inverted exclamation mark
+    g[0xBF] = rot180(g[0x3F], 175, 375)  # inverted question mark
+    g[0xB7] = Glyph(None, [dot(0, 300, 300)])  # middle dot
+    g[0x2022] = Glyph(discs=[(0, 330, 85)])  # bullet
+    g[0x25CC] = Glyph(  # dotted circle: base for stand-alone combining marks
+        None,
+        [
+            dot(175 * math.cos(math.radians(30 * k)), 225 + 175 * math.sin(math.radians(30 * k)))
+            for k in range(12)
+        ],
+    )
+
+    # Letters ------------------------------------------------------------
+    g[0xC6] = Glyph(  # AE
+        [
+            line(0, 0, 330, CAP, n=9),
+            line(330, 0, 330, CAP, n=8),
+            line(330, CAP, 630, CAP, n=3),
+            line(330, 0, 630, 0, n=3),
+            line(165, 375, 330, 375, n=2),
+            line(330, 375, 580, 375, n=3),
+        ],
+        mind=45,
+    )
+    g[0x152] = Glyph(  # OE
+        [
+            arc(240, 375, 240, 375, 90, 270, n=10),
+            line(240, CAP, 480, CAP, n=3),
+            line(480, CAP, 780, CAP, n=3),
+            line(240, 0, 480, 0, n=3),
+            line(480, 0, 780, 0, n=3),
+            line(480, 0, 480, CAP, n=8),
+            line(480, 375, 730, 375, n=3),
+        ],
+        mind=45,
+    )
+    g[0xE6] = Glyph(  # ae
+        [
+            ring(165, 225, 165, 225),
+            line(330, 450, 330, 0, n=5),
+            _pc(arc_pts(495, 225, 165, 225, 0, 315), False),
+            line(330, 225, 660, 225, n=3),
+        ],
+        mind=45,
+    )
+    g[0x153] = Glyph(  # oe
+        [
+            ring(165, 225, 165, 225),
+            _pc(arc_pts(470, 225, 165, 225, 0, 315), False),
+            line(305, 225, 635, 225, n=3),
+        ],
+        mind=45,
+    )
+    thorn_bowl = [(0, 562.5)] + arc_pts(150, 375, 195, 187.5, 90, -90) + [(0, 187.5)]
+    g[0xDE] = Glyph([line(0, CAP, 0, 0, n=8), _pc(thorn_bowl, False)], mind=45)  # Thorn
+    g[0xFE] = Glyph([line(0, CAP, 0, -225, n=10), ring(165, 225, 165, 225)], mind=45)  # thorn
+    g[0xF0] = Glyph(  # eth
+        [
+            ring(165, 225, 165, 225),
+            line(330, 0, 330, 560, n=6),
+            spline((330, 560), (310, 650), (240, 715), (150, 745), n=3),
+            line(236, 562.5, 424, 562.5, n=2),
+        ],
+        mind=45,
+    )
+    for cp, name in SPACING.items():  # spacing versions of the accents
+        ref = SPACING_REF if MARK_KIND[name] == "top" else 0
+        g[cp] = MARKS_DESIGN[name].shifted(0, ref)
     return g
+
+
+# ---------------------------------------------------------- accent marks
+# Mark shapes are drawn around x = 0.  Top marks have their lowest centre-line
+# point at y = 0, bottom marks their highest point at y = 0 (dots: the dot
+# sits 20 units above / on that line).  A mark is placed so that this line is
+# 100 units above the top (or below the bottom) of the base glyph's centre-line.
+SPACING_REF = 600   # height of the spacing accents (U+00A8, U+00B4 ...)
+TOP_REF = 550       # default height of the combining marks (over x-height)
+TOP_OFFSET = 100    # mark reference line above the base glyph's centre-line top
+BOTTOM_OFFSET = {"Regular": 45, "Tracing": 94}  # cedilla and ogonek: attached
+COMMA_OFFSET = 100
+
+
+def _marks():
+    wave = [
+        (x, 28 + 28 * math.sin(2 * math.pi * (x + 90) / 180.0)) for x in range(-90, 91, 6)
+    ]
+    m = {
+        "grave": Glyph([line(-35, 70, 35, 0, n=1)]),
+        "acute": Glyph([line(-35, 0, 35, 70, n=1)]),
+        "circumflex": Glyph([P((-60, 0), (0, 64), (60, 0), n=2)]),
+        "caron": Glyph([P((-60, 64), (0, 0), (60, 64), n=2)]),
+        "breve": Glyph([arc(0, 64, 60, 64, 180, 360, n=2)]),
+        "macron": Glyph([line(-65, 0, 65, 0, n=1)]),
+        "tilde": Glyph([_pc(wave, False, 4)]),
+        "ring": Glyph([ring(0, 48, 48, 48, n=4)]),
+        "hungarumlaut": Glyph([line(-100, 0, -30, 70, n=1), line(30, 0, 100, 70, n=1)]),
+        "dotaccent": Glyph(None, [dot(0, 20)]),
+        "dieresis": Glyph(None, [dot(-90, 20), dot(90, 20)]),
+        "dieresis.narrow": Glyph(None, [dot(-50, 20), dot(50, 20)]),
+        "turnedcomma": Glyph([line(0, 20, 40, 130, n=1)], [dot(0, 20)]),
+        "cedilla": Glyph(
+            [spline((0, 0), (-5, -50), (35, -95), (55, -140), (30, -175), (-20, -170), n=3)]
+        ),
+        "ogonek": Glyph([spline((0, 0), (0, -55), (25, -100), (70, -118), (105, -95), n=2)]),
+        "commaaccent": Glyph([line(0, 0, -40, -110, n=1)], [dot(0, 0)]),
+        # apostrophe-like caron used on l, d, t, L (not attached by anchors)
+        "caron.alt": Glyph([line(0, 0, 0, 95, n=1)]),
+    }
+    for gl in m.values():
+        gl.mind = 30
+    return m
+
+
+MARKS_DESIGN = _marks()
+
+MARK_KIND = {  # where a mark attaches: base anchor name
+    "grave": "top", "acute": "top", "circumflex": "top", "caron": "top",
+    "breve": "top", "macron": "top", "tilde": "top", "ring": "top",
+    "hungarumlaut": "top", "dotaccent": "top", "dieresis": "top",
+    "dieresis.narrow": "top", "turnedcomma": "top",
+    "cedilla": "bottom", "commaaccent": "bottom", "ogonek": "ogonek",
+}
+
+COMBINING = {
+    0x0300: "grave", 0x0301: "acute", 0x0302: "circumflex", 0x0303: "tilde",
+    0x0304: "macron", 0x0306: "breve", 0x0307: "dotaccent", 0x0308: "dieresis",
+    0x030A: "ring", 0x030B: "hungarumlaut", 0x030C: "caron",
+    0x0326: "commaaccent", 0x0327: "cedilla", 0x0328: "ogonek",
+}
+
+SPACING = {
+    0xA8: "dieresis", 0xAF: "macron", 0xB4: "acute", 0xB8: "cedilla",
+    0x2C6: "circumflex", 0x2C7: "caron", 0x2D8: "breve", 0x2D9: "dotaccent",
+    0x2DA: "ring", 0x2DB: "ogonek", 0x2DC: "tilde", 0x2DD: "hungarumlaut",
+}
+
+# Glyphs that are the supplied letter plus extra strokes (coordinates are in
+# the frame of the supplied glyph; its left stem is at x = 97).
+_bar_d = Glyph([line(3.25, 375, 284.5, 375, n=3)], mind=45)
+_slash_l = Glyph([line(15, 330, 179, 420, n=2)], mind=45)
+EXTRAS = {
+    0x110: ("D", _bar_d),
+    0xD0: ("D", _bar_d),
+    0x111: ("d", Glyph([line(333.25, 562.5, 520.75, 562.5, n=2)], mind=45)),
+    0x126: ("H", Glyph([line(3.25, 562.5, 595.75, 562.5, n=6)], mind=45)),
+    0x127: ("h", Glyph([line(3.25, 562.5, 190.75, 562.5, n=2)], mind=45)),
+    0x141: ("L", _slash_l),
+    0x142: ("l", _slash_l),
+    0xD8: ("O", Glyph([line(147, 60, 647, 690, n=9)], mind=45)),
+    0xF8: ("o", Glyph([line(137, 50, 387, 400, n=5)], mind=45)),
+}
 
 
 NAMES = {

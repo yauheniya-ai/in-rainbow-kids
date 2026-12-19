@@ -2,6 +2,8 @@
 <glyph name="udieresis" format="2">
   <advance width="479"/>
   <unicode hex="00FC"/>
+  <anchor x="239.5" y="550" name="top"/>
+  <anchor x="239.5" y="-94" name="bottom"/>
   <outline>
     <contour>
       <point x="296" y="2" type="line"/>

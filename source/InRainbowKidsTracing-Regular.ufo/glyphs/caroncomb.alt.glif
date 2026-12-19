@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="caroncomb.alt" format="2">
+  <outline>
+    <contour>
+      <point x="18" y="0" type="line"/>
+      <point x="17" y="7" type="line"/>
+      <point x="13" y="13" type="line"/>
+      <point x="7" y="17" type="line"/>
+      <point x="0" y="18" type="line"/>
+      <point x="-7" y="17" type="line"/>
+      <point x="-13" y="13" type="line"/>
+      <point x="-17" y="7" type="line"/>
+      <point x="-18" y="0" type="line"/>
+      <point x="-17" y="-7" type="line"/>
+      <point x="-13" y="-13" type="line"/>
+      <point x="-7" y="-17" type="line"/>
+      <point x="0" y="-18" type="line"/>
+      <point x="7" y="-17" type="line"/>
+      <point x="13" y="-13" type="line"/>
+      <point x="17" y="-7" type="line"/>
+    </contour>
+    <contour>
+      <point x="18" y="95" type="line"/>
+      <point x="17" y="102" type="line"/>
+      <point x="13" y="108" type="line"/>
+      <point x="7" y="112" type="line"/>
+      <point x="0" y="113" type="line"/>
+      <point x="-7" y="112" type="line"/>
+      <point x="-13" y="108" type="line"/>
+      <point x="-17" y="102" type="line"/>
+      <point x="-18" y="95" type="line"/>
+      <point x="-17" y="88" type="line"/>
+      <point x="-13" y="82" type="line"/>
+      <point x="-7" y="78" type="line"/>
+      <point x="0" y="77" type="line"/>
+      <point x="7" y="78" type="line"/>
+      <point x="13" y="82" type="line"/>
+      <point x="17" y="88" type="line"/>
+    </contour>
+  </outline>
+</glyph>

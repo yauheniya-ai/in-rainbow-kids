@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acutecomb" format="2">
+  <unicode hex="0301"/>
+  <anchor x="0" y="550" name="_top"/>
+  <outline>
+    <contour>
+      <point x="53" y="620" type="line"/>
+      <point x="52" y="627" type="line"/>
+      <point x="48" y="633" type="line"/>
+      <point x="42" y="637" type="line"/>
+      <point x="35" y="638" type="line"/>
+      <point x="28" y="637" type="line"/>
+      <point x="22" y="633" type="line"/>
+      <point x="18" y="627" type="line"/>
+      <point x="17" y="620" type="line"/>
+      <point x="18" y="613" type="line"/>
+      <point x="22" y="607" type="line"/>
+      <point x="28" y="603" type="line"/>
+      <point x="35" y="602" type="line"/>
+      <point x="42" y="603" type="line"/>
+      <point x="48" y="607" type="line"/>
+      <point x="52" y="613" type="line"/>
+    </contour>
+    <contour>
+      <point x="-17" y="550" type="line"/>
+      <point x="-18" y="557" type="line"/>
+      <point x="-22" y="563" type="line"/>
+      <point x="-28" y="567" type="line"/>
+      <point x="-35" y="568" type="line"/>
+      <point x="-42" y="567" type="line"/>
+      <point x="-48" y="563" type="line"/>
+      <point x="-52" y="557" type="line"/>
+      <point x="-53" y="550" type="line"/>
+      <point x="-52" y="543" type="line"/>
+      <point x="-48" y="537" type="line"/>
+      <point x="-42" y="533" type="line"/>
+      <point x="-35" y="532" type="line"/>
+      <point x="-28" y="533" type="line"/>
+      <point x="-22" y="537" type="line"/>
+      <point x="-18" y="543" type="line"/>
+    </contour>
+  </outline>
+</glyph>

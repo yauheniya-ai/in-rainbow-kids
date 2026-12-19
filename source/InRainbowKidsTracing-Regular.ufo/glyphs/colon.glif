@@ -4,40 +4,40 @@
   <unicode hex="003A"/>
   <outline>
     <contour>
-      <point x="129.0" y="450.0" type="line"/>
-      <point x="127.62982940673828" y="456.8883056640625" type="line"/>
-      <point x="123.72792053222656" y="462.7279357910156" type="line"/>
-      <point x="117.88829803466797" y="466.62982177734375" type="line"/>
-      <point x="111.0" y="468.0" type="line"/>
-      <point x="104.11170196533203" y="466.62982177734375" type="line"/>
-      <point x="98.27207946777344" y="462.7279357910156" type="line"/>
-      <point x="94.37017059326172" y="456.8883056640625" type="line"/>
-      <point x="93.0" y="450.0" type="line"/>
-      <point x="94.37017059326172" y="443.1116943359375" type="line"/>
-      <point x="98.27207946777344" y="437.2720642089844" type="line"/>
-      <point x="104.11170196533203" y="433.37017822265625" type="line"/>
-      <point x="111.0" y="432.0" type="line"/>
-      <point x="117.88829803466797" y="433.37017822265625" type="line"/>
-      <point x="123.72792053222656" y="437.2720642089844" type="line"/>
-      <point x="127.62982940673828" y="443.1116943359375" type="line"/>
+      <point x="129" y="450" type="line"/>
+      <point x="128" y="457" type="line"/>
+      <point x="124" y="463" type="line"/>
+      <point x="118" y="467" type="line"/>
+      <point x="111" y="468" type="line"/>
+      <point x="104" y="467" type="line"/>
+      <point x="98" y="463" type="line"/>
+      <point x="94" y="457" type="line"/>
+      <point x="93" y="450" type="line"/>
+      <point x="94" y="443" type="line"/>
+      <point x="98" y="437" type="line"/>
+      <point x="104" y="433" type="line"/>
+      <point x="111" y="432" type="line"/>
+      <point x="118" y="433" type="line"/>
+      <point x="124" y="437" type="line"/>
+      <point x="128" y="443" type="line"/>
     </contour>
     <contour>
-      <point x="129.0" y="0.0" type="line"/>
-      <point x="127.62982940673828" y="6.888301849365234" type="line"/>
-      <point x="123.72792053222656" y="12.727922439575195" type="line"/>
-      <point x="117.88829803466797" y="16.629831314086914" type="line"/>
-      <point x="111.0" y="18.0" type="line"/>
-      <point x="104.11170196533203" y="16.629831314086914" type="line"/>
-      <point x="98.27207946777344" y="12.727922439575195" type="line"/>
-      <point x="94.37017059326172" y="6.888301849365234" type="line"/>
-      <point x="93.0" y="0.0" type="line"/>
-      <point x="94.37017059326172" y="-6.888301849365234" type="line"/>
-      <point x="98.27207946777344" y="-12.727922439575195" type="line"/>
-      <point x="104.11170196533203" y="-16.629831314086914" type="line"/>
-      <point x="111.0" y="-18.0" type="line"/>
-      <point x="117.88829803466797" y="-16.629831314086914" type="line"/>
-      <point x="123.72792053222656" y="-12.727922439575195" type="line"/>
-      <point x="127.62982940673828" y="-6.888301849365234" type="line"/>
+      <point x="129" y="0" type="line"/>
+      <point x="128" y="7" type="line"/>
+      <point x="124" y="13" type="line"/>
+      <point x="118" y="17" type="line"/>
+      <point x="111" y="18" type="line"/>
+      <point x="104" y="17" type="line"/>
+      <point x="98" y="13" type="line"/>
+      <point x="94" y="7" type="line"/>
+      <point x="93" y="0" type="line"/>
+      <point x="94" y="-7" type="line"/>
+      <point x="98" y="-13" type="line"/>
+      <point x="104" y="-17" type="line"/>
+      <point x="111" y="-18" type="line"/>
+      <point x="118" y="-17" type="line"/>
+      <point x="124" y="-13" type="line"/>
+      <point x="128" y="-7" type="line"/>
     </contour>
   </outline>
 </glyph>
