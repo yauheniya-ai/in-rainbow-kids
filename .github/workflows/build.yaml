@@ -1,0 +1,35 @@
+name: Build and QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build fonts
+        run: python sources/scripts/build.py
+
+      - name: Font Bakery (Google Fonts profile)
+        run: |
+          mkdir -p qa
+          fontbakery check-googlefonts --no-progress -l WARN --html qa/fontbakery-report.html fonts/ttf/*.ttf
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fonts-and-qa
+          path: |
+            fonts
+            qa

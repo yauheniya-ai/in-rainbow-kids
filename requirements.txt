@@ -1,0 +1,11 @@
+# Build the fonts:   python3 sources/scripts/build.py   (or ./sources/build.sh)
+fontmake==3.12.2
+ufo2ft==3.11.0
+ufoLib2==0.19.1
+fonttools==4.69.1
+skia-pathops==0.9.2
+brotli==1.2.1
+
+# Quality assurance (Font Bakery, Google Fonts profile) and README image
+fontbakery[googlefonts]==1.1.0
+pillow==13.0.0

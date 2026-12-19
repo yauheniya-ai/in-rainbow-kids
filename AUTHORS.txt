@@ -1,7 +1,8 @@
-In Rainbow Kids — Project Authors
+# This is the official list of project authors for copyright purposes.
+# This file is distinct from the CONTRIBUTORS.txt file.
+# See the latter for an explanation.
+#
+# Names should be added to this file as:
+# Name or Organization <email address>
 
-Copyright 2026 The In Rainbow Kids Project Authors (https://github.com/yauheniya-ai/in-rainbow-kids)
-
-- Yauheniya Varabyova — original typeface design and font software
-
-Update this file if additional contributors make copyrightable contributions.
+Yauheniya Varabyova <149781090+yauheniya-ai@users.noreply.github.com>

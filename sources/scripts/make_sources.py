@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Create / refresh the UFO sources of In Rainbow Kids.
 
-The editable sources are ``source/*.ufo``.  They were created from the first
-supplied binaries (``source/legacy/*.ttf``: A-Z, a-z, 0-9, German umlauts) and
+The editable sources are ``sources/*.ufo``.  They were created from the first
+supplied binaries (``sources/legacy/*.ttf``: A-Z, a-z, 0-9, German umlauts) and
 extended with
 
 * punctuation, symbols and mathematical operators, special letters (AE, OE,
@@ -17,7 +17,7 @@ Running this script rebuilds the UFOs from scratch.  Once you start editing the
 UFOs by hand in a font editor, do NOT run it again - it would overwrite your
 edits.
 
-    python source/scripts/make_sources.py
+    python sources/scripts/make_sources.py
 """
 
 import copy
@@ -52,7 +52,7 @@ from glyph_designs import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "source"
+SOURCE = ROOT / "sources"
 LEGACY = SOURCE / "legacy"
 
 STROKE = 54          # pen width of the Regular style (matches existing glyphs)

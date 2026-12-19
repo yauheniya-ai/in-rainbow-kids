@@ -1,5 +1,7 @@
 # In Rainbow Kids
 
+![In Rainbow Kids and In Rainbow Kids Tracing](documentation/in-rainbow-kids.png)
+
 **An open-source educational typeface family for learning, reading and handwriting practice.**
 
 In Rainbow Kids is a friendly educational font family intended for children, educators, parents, publishers and educational software. It brings together a regular reading style and a dotted tracing style for handwriting activities.
@@ -64,19 +66,29 @@ This covers English, German and most Latin-script European languages.
 
 ## Building from source
 
-The editable sources are the two UFO font sources in [`source/`](source/). To rebuild the fonts:
+The editable sources are the two UFO font sources in [`sources/`](sources/). To rebuild the fonts (TTF and WOFF2) with one command:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -r source/requirements.txt
-.venv/bin/python source/scripts/build.py
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python sources/scripts/build.py   # or: ./sources/build.sh
 ```
 
-See [`source/README.md`](source/README.md) for details.
+The UFOs can also be built with the standard Google Fonts builder: `gftools builder sources/config.yaml`.
+
+To check the fonts against the Google Fonts profile:
+
+```sh
+.venv/bin/fontbakery check-googlefonts fonts/ttf/*.ttf
+```
+
+See [`sources/README.md`](sources/README.md) for details.
 
 ## License
 
 In Rainbow Kids is released under the **SIL Open Font License, Version 1.1**. See [`OFL.txt`](OFL.txt). No Reserved Font Name is declared.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is in this repo as [`OFL.txt`](OFL.txt) and is also available with a FAQ at <https://openfontlicense.org>.
 
 ## Contributing
 
@@ -90,7 +102,7 @@ Before submitting a font change, please:
 
 ## Credits
 
-Created and designed by **Yauheniya Varabyova**. See [`AUTHORS.txt`](AUTHORS.txt) for authorship information.
+Created and designed by **Yauheniya Varabyova** (type design, font engineering and project maintenance). See [`AUTHORS.txt`](AUTHORS.txt) for the copyright holders and [`CONTRIBUTORS.txt`](CONTRIBUTORS.txt) for everyone who contributed.
 
 ## Project status
 
