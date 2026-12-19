@@ -34,7 +34,19 @@ The generated punctuation follows the same construction.
 
 ## Editing
 
-The UFOs are the source of truth for the font files. Glyphs can be edited in two ways:
+This project is developed **by script**. The design sources are the centre-line
+definitions in `scripts/glyph_designs.py` and the construction code in
+`scripts/make_sources.py` (together with the original outlines in `legacy/`).
+The two UFOs are generated from them, are committed so that any UFO-capable
+tool and the Google Fonts builder can use them, and are what gets compiled.
 
-- **In a font editor** (RoboFont, Glyphs, FontForge ...): edit the UFOs directly and do **not** run `scripts/make_sources.py` again, because it regenerates both UFOs from scratch and would overwrite your edits.
-- **By script**: edit the centre-line designs in `scripts/glyph_designs.py` (or the construction code in `scripts/make_sources.py`), run `scripts/make_sources.py` to regenerate the UFOs, then `scripts/build.py`.
+To change a glyph:
+
+1. Edit `scripts/glyph_designs.py` (or `scripts/make_sources.py`).
+2. Run `scripts/make_sources.py` to regenerate both UFOs.
+3. Run `scripts/build.py` to compile the fonts.
+
+Do not hand-edit the UFOs: the next run of `scripts/make_sources.py` would
+overwrite the edits. If you prefer a font editor, open the UFOs, then copy the
+result back into the scripts or discuss switching the project to UFO-first
+development in an issue.
