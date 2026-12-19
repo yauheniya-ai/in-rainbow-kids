@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InRainbowKids — Font Specimen</title>
+<style>
+@font-face {
+  font-family: "InRainbowKids Regular";
+  src: url("../fonts/InRainbowKids-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400;
+}
+@font-face {
+  font-family: "InRainbowKids Tracing";
+  src: url("../fonts/InRainbowKids-Tracing.ttf") format("truetype");
+  font-style: normal; font-weight: 400;
+}
+:root { color-scheme: light; --ink:#242424; --muted:#6b7280; --paper:#fffdf8; --accent:#ef4444; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+main { max-width:1100px; margin:auto; padding:56px 28px 80px; }
+header { border-bottom:2px solid #242424; padding-bottom:28px; margin-bottom:34px; }
+.kicker { text-transform:uppercase; letter-spacing:.16em; font-size:12px; font-weight:700; color:var(--accent); }
+h1 { font-size:clamp(44px,8vw,88px); line-height:.98; margin:14px 0; letter-spacing:-.06em; }
+.subtitle { color:var(--muted); font-size:18px; max-width:650px; line-height:1.5; }
+.style { padding:28px 0; border-bottom:1px solid #dedbd3; }
+.style h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 18px; }
+.sample { font-size:clamp(28px,5vw,58px); line-height:1.35; overflow-wrap:anywhere; }
+.regular { font-family:"InRainbowKids Regular",sans-serif; }
+.tracing { font-family:"InRainbowKids Tracing",sans-serif; }
+.small { font-size:20px; line-height:1.7; margin-top:14px; }
+.label { color:var(--muted); font-size:12px; margin-top:14px; }
+.notice { background:#fff1ed; border-left:4px solid var(--accent); padding:14px 18px; margin:28px 0; line-height:1.5; }
+footer { color:var(--muted); font-size:13px; margin-top:36px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Open-source educational typeface family</div>
+  <h1>InRainbowKids</h1>
+  <p class="subtitle">A friendly typeface family for learning, reading and handwriting practice.</p>
+</header>
+<div class="notice"><strong>Character coverage:</strong> The supplied fonts currently include A–Z, a–z, 0–9, space and German umlauts/ß. Common punctuation is not included yet, so the specimen intentionally avoids it.</div>
+<section class="style">
+  <h2>01 / Regular</h2>
+  <div class="sample regular">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+  <div class="sample regular">abcdefghijklmnopqrstuvwxyz</div>
+  <div class="sample regular small">0123456789   Ä Ö Ü ä ö ü ß</div>
+  <div class="label">InRainbowKids Regular — reading and learning materials</div>
+</section>
+<section class="style">
+  <h2>02 / Tracing</h2>
+  <div class="sample tracing">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+  <div class="sample tracing">abcdefghijklmnopqrstuvwxyz</div>
+  <div class="sample tracing small">0123456789   Ä Ö Ü ä ö ü ß</div>
+  <div class="label">InRainbowKids Tracing — letter and number practice</div>
+</section>
+<section class="style">
+  <h2>03 / Learning in context</h2>
+  <div class="sample regular">The quick brown fox jumps over the lazy dog</div>
+  <div class="sample tracing">Trace the letters every day</div>
+  <div class="sample regular small">A a   B b   C c   D d   E e   F f   G g   H h</div>
+</section>
+<footer>InRainbowKids · SIL Open Font License 1.1 · Replace sample text and verify glyph coverage against the actual font files before release.</footer>
+</main>
+</body>
+</html>

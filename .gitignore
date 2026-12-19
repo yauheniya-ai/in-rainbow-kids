@@ -1,0 +1,162 @@
+# ============================================================
+# InRainbowKids — cross-platform Git ignore rules
+# macOS, Windows, Linux, font editors, build tools and IDEs
+# ============================================================
+
+# --- Operating systems: macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# --- Operating systems: Windows ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- Operating systems: Linux / desktop environments ---
+.directory
+.Trash-*/
+.nfs*
+
+# --- Font editor temporary files and backups ---
+# Generic editor backups
+*~
+*.bak
+*.old
+*.orig
+*.tmp
+*.temp
+*.swp
+*.swo
+*.save
+*.backup
+*.autosave
+*.lock
+
+# Glyphs / Glyphs Mini
+*.glyphs~
+*.glyphspackage~
+.glyphsCache/
+GlyphsCache/
+*.glyphsbackup
+
+# FontForge
+*.sfd~
+*.sfd.bak
+*.sfd.tmp
+*.pfb~
+*.afm~
+
+# FontLab / RoboFont / UFO workflows
+*.vfc~
+*.vfb~
+*.designspace~
+*.ufo/.DS_Store
+*.ufo/**/.DS_Store
+*.ufo/**/__pycache__/
+
+# Generated font build artifacts (keep released TTF/OTF/WOFF/WOFF2 files)
+# Uncomment these only if you do NOT intend to version generated font binaries:
+# build/
+# dist/
+# instance_ufo/
+# instance_ttf/
+# instance_otf/
+
+# Temporary font conversion / proof files
+*.temp.ttf
+*.tmp.ttf
+*.temp.otf
+*.tmp.otf
+*.temp.woff
+*.tmp.woff
+*.temp.woff2
+*.tmp.woff2
+
+# --- Python tooling (font build scripts, FontTools, tests) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+
+# --- Node / web specimen tooling ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.npm/
+.yarn/
+.pnpm-store/
+.parcel-cache/
+.vite/
+.next/
+.nuxt/
+.svelte-kit/
+
+# --- IDEs and editors ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+*.iml
+*.sublime-workspace
+*.code-workspace
+*.kate-swp
+
+# --- Logs and crash reports ---
+*.log
+logs/
+crash-report*
+*.crash
+*.stackdump
+
+# --- Local environment and secrets ---
+.env
+.env.*
+!.env.example
+!.env.sample
+.DS_Store?
+
+# --- Archives and local exports ---
+# Keep official release archives out of the repository unless intentionally added.
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# --- Documentation / specimen temporary exports ---
+# Keep intentional PDFs, PNGs, SVGs and HTML specimens tracked.
+*.pdf~
+*.png~
+*.jpg~
+*.jpeg~
+*.svg~
+*.html~
+
+# --- Miscellaneous ---
+.cache/
+.tmp/
+temp/
+tmp/

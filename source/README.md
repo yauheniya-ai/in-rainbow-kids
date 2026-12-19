@@ -1,0 +1,1 @@
+Place editable font-project files here (for example, Glyphs, FontForge or other native source files), plus build scripts and instructions. Do not commit generated files or third-party assets unless their licenses permit it.\n

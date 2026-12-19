@@ -1,0 +1,14 @@
+my-font/
+├── fonts/
+│   ├── MyFont-Regular.ttf
+│   ├── MyFont-Bold.ttf
+│   └── MyFont.woff2
+├── source/
+│   └── original-font-source-files
+├── specimen/
+│   └── specimen.pdf
+├── images/
+│   └── preview.png
+├── OFL.txt
+├── README.md
+└── AUTHORS.txt
