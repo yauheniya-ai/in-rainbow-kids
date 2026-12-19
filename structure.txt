@@ -1,14 +1,26 @@
-my-font/
+in-rainbow-kids/
 ├── fonts/
-│   ├── MyFont-Regular.ttf
-│   ├── MyFont-Bold.ttf
-│   └── MyFont.woff2
+│   ├── ttf/
+│   │   ├── InRainbowKids-Regular.ttf
+│   │   └── InRainbowKidsTracing-Regular.ttf
+│   ├── webfonts/
+│   │   ├── InRainbowKids-Regular.woff2
+│   │   └── InRainbowKidsTracing-Regular.woff2
+│   └── README.md
 ├── source/
-│   └── original-font-source-files
+│   ├── InRainbowKids-Regular.ufo
+│   ├── InRainbowKidsTracing-Regular.ufo
+│   ├── scripts/            build.py, make_sources.py, glyph_designs.py
+│   ├── legacy/             original TTFs
+│   ├── config.yaml
+│   ├── requirements.txt
+│   └── README.md
 ├── specimen/
-│   └── specimen.pdf
+│   └── index.html
 ├── images/
-│   └── preview.png
+├── AUTHORS.txt
+├── CHANGELOG.md
+├── DESCRIPTION.en_us.html
 ├── OFL.txt
 ├── README.md
-└── AUTHORS.txt
+└── VERSION

@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InRainbowKids — Font Specimen</title>
+<title>In Rainbow Kids — Font Specimen</title>
 <style>
 @font-face {
-  font-family: "InRainbowKids Regular";
-  src: url("../fonts/InRainbowKids-Regular.ttf") format("truetype");
+  font-family: "In Rainbow Kids";
+  src: url("../fonts/webfonts/InRainbowKids-Regular.woff2") format("woff2"),
+       url("../fonts/ttf/InRainbowKids-Regular.ttf") format("truetype");
   font-style: normal; font-weight: 400;
 }
 @font-face {
-  font-family: "InRainbowKids Tracing";
-  src: url("../fonts/InRainbowKids-Tracing.ttf") format("truetype");
+  font-family: "In Rainbow Kids Tracing";
+  src: url("../fonts/webfonts/InRainbowKidsTracing-Regular.woff2") format("woff2"),
+       url("../fonts/ttf/InRainbowKidsTracing-Regular.ttf") format("truetype");
   font-style: normal; font-weight: 400;
 }
 :root { color-scheme: light; --ink:#242424; --muted:#6b7280; --paper:#fffdf8; --accent:#ef4444; }
@@ -26,11 +28,10 @@ h1 { font-size:clamp(44px,8vw,88px); line-height:.98; margin:14px 0; letter-spac
 .style { padding:28px 0; border-bottom:1px solid #dedbd3; }
 .style h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 18px; }
 .sample { font-size:clamp(28px,5vw,58px); line-height:1.35; overflow-wrap:anywhere; }
-.regular { font-family:"InRainbowKids Regular",sans-serif; }
-.tracing { font-family:"InRainbowKids Tracing",sans-serif; }
-.small { font-size:20px; line-height:1.7; margin-top:14px; }
+.regular { font-family:"In Rainbow Kids",sans-serif; }
+.tracing { font-family:"In Rainbow Kids Tracing",sans-serif; }
+.small { font-size:clamp(24px,3.4vw,40px); line-height:1.6; margin-top:14px; }
 .label { color:var(--muted); font-size:12px; margin-top:14px; }
-.notice { background:#fff1ed; border-left:4px solid var(--accent); padding:14px 18px; margin:28px 0; line-height:1.5; }
 footer { color:var(--muted); font-size:13px; margin-top:36px; }
 </style>
 </head>
@@ -38,31 +39,36 @@ footer { color:var(--muted); font-size:13px; margin-top:36px; }
 <main>
 <header>
   <div class="kicker">Open-source educational typeface family</div>
-  <h1>InRainbowKids</h1>
+  <h1 class="regular">In Rainbow Kids</h1>
   <p class="subtitle">A friendly typeface family for learning, reading and handwriting practice.</p>
 </header>
-<div class="notice"><strong>Character coverage:</strong> The supplied fonts currently include A–Z, a–z, 0–9, space and German umlauts/ß. Common punctuation is not included yet, so the specimen intentionally avoids it.</div>
 <section class="style">
-  <h2>01 / Regular</h2>
+  <h2>01 / In Rainbow Kids</h2>
   <div class="sample regular">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
   <div class="sample regular">abcdefghijklmnopqrstuvwxyz</div>
-  <div class="sample regular small">0123456789   Ä Ö Ü ä ö ü ß</div>
-  <div class="label">InRainbowKids Regular — reading and learning materials</div>
+  <div class="sample regular small">0123456789 &nbsp; Ä Ö Ü ä ö ü ß</div>
+  <div class="sample regular small">! ? . , : ; ' " ( ) [ ] { } / \ | - – — … @ # $ % &amp; * _ ~ ^ `</div>
+  <div class="sample regular small">+ − = &lt; &gt; ± × ÷ ≠ ≤ ≥ ° € « » „ “ ” ‚ ‘ ’</div>
+  <div class="label">In Rainbow Kids — reading and learning materials</div>
 </section>
 <section class="style">
-  <h2>02 / Tracing</h2>
+  <h2>02 / In Rainbow Kids Tracing</h2>
   <div class="sample tracing">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
   <div class="sample tracing">abcdefghijklmnopqrstuvwxyz</div>
-  <div class="sample tracing small">0123456789   Ä Ö Ü ä ö ü ß</div>
-  <div class="label">InRainbowKids Tracing — letter and number practice</div>
+  <div class="sample tracing small">0123456789 &nbsp; Ä Ö Ü ä ö ü ß</div>
+  <div class="sample tracing small">! ? . , : ; ' " ( ) [ ] { } / \ | - – — … @ # $ % &amp; * _ ~ ^ `</div>
+  <div class="sample tracing small">+ − = &lt; &gt; ± × ÷ ≠ ≤ ≥ ° € « » „ “ ” ‚ ‘ ’</div>
+  <div class="label">In Rainbow Kids Tracing — letter, number and symbol practice</div>
 </section>
 <section class="style">
   <h2>03 / Learning in context</h2>
-  <div class="sample regular">The quick brown fox jumps over the lazy dog</div>
-  <div class="sample tracing">Trace the letters every day</div>
-  <div class="sample regular small">A a   B b   C c   D d   E e   F f   G g   H h</div>
+  <div class="sample regular">Whereas recognition of the inherent dignity and of the equal and inalienable rights of all members of the human family is the foundation of freedom, justice and peace in the world.</div>
+  <div class="sample regular">2 + 3 = 5 &nbsp; 9 − 4 = 5 &nbsp; 3 × 4 = 12 &nbsp; 8 ÷ 2 = 4</div>
+  <div class="sample regular">7 &gt; 3 &nbsp; 2 &lt; 9 &nbsp; 4 ≠ 5 &nbsp; 50 % of 10 = 5</div>
+  <div class="sample tracing">Trace the letters every day!</div>
+  <div class="sample tracing">Wie geht's? Schön, danke.</div>
 </section>
-<footer>InRainbowKids · SIL Open Font License 1.1 · Replace sample text and verify glyph coverage against the actual font files before release.</footer>
+<footer>In Rainbow Kids · SIL Open Font License 1.1 · © 2026 The In Rainbow Kids Project Authors</footer>
 </main>
 </body>
 </html>

@@ -1,38 +1,43 @@
-# InRainbowKids
+# In Rainbow Kids
 
 **An open-source educational typeface family for learning, reading and handwriting practice.**
 
-InRainbowKids is a friendly educational font family intended for children, educators, parents, publishers and educational software. It brings together a regular reading style and a dotted tracing style for handwriting activities.
+In Rainbow Kids is a friendly educational font family intended for children, educators, parents, publishers and educational software. It brings together a regular reading style and a dotted tracing style for handwriting activities.
 
-## Styles
+## Families
 
-| Family style | File | Intended use |
+The two styles are separate font families, so each can be installed, used and published on its own (this is also how Google Fonts handles them).
+
+| Family name | File | Intended use |
 |---|---|---|
-| Regular | `InRainbowKids-Regular.ttf` | Reading, worksheets, learning materials and children's content |
-| Tracing | `InRainbowKids-Tracing.ttf` | Letter tracing and handwriting practice |
+| In Rainbow Kids | `InRainbowKids-Regular.ttf` | Reading, worksheets, learning materials and children's content |
+| In Rainbow Kids Tracing | `InRainbowKidsTracing-Regular.ttf` | Letter tracing and handwriting practice |
 
-The supplied TTF files are included in `fonts/`. Their internal family name, style names, copyright and license metadata have been aligned with this project.
+Both styles have identical metrics and character sets, so text set in Regular can be switched to Tracing without reflowing.
 
-## Quick start
+## Download and install
 
-1. Download the TTF files from the [`fonts/`](fonts/) directory.
-2. Install them on your computer, or use them in an application that supports custom fonts.
-3. For web projects, generate WOFF2 webfont files from the TTFs and serve them in accordance with the OFL.
+- [`fonts/ttf/`](fonts/ttf/) – TrueType fonts for desktop and app use. **These are the files to install.**
+- [`fonts/webfonts/`](fonts/webfonts/) – WOFF2 versions of the same fonts for self-hosted websites.
 
-Example CSS (after adding WOFF2 files):
+OpenType/CFF (`.otf`) files are not provided; the TrueType files work in all current operating systems, office and design applications.
+
+## Web usage
 
 ```css
 @font-face {
-  font-family: "InRainbowKids";
-  src: url("./InRainbowKids-Regular.woff2") format("woff2");
+  font-family: "In Rainbow Kids";
+  src: url("fonts/webfonts/InRainbowKids-Regular.woff2") format("woff2"),
+       url("fonts/ttf/InRainbowKids-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "InRainbowKids Tracing";
-  src: url("./InRainbowKids-Tracing.woff2") format("woff2");
+  font-family: "In Rainbow Kids Tracing";
+  src: url("fonts/webfonts/InRainbowKidsTracing-Regular.woff2") format("woff2"),
+       url("fonts/ttf/InRainbowKidsTracing-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -41,28 +46,36 @@ Example CSS (after adding WOFF2 files):
 
 ## Specimen
 
-Open [`specimen/index.html`](specimen/index.html) in a browser after adding the font files. It previews both styles using the local TTF files.
-
-## Source files
-
-Place the editable project files and any build scripts in [`source/`](source/). Keep the source files needed to maintain and improve the typeface. Do not include third-party material unless its license permits inclusion.
+Open [`specimen/index.html`](specimen/index.html) in a browser. It previews both families using the files in `fonts/`.
 
 ## Character coverage
 
-Complete this section after checking the actual fonts:
+Each font contains 125 characters:
 
-- Included characters: A–Z, a–z, digits 0–9, space, and Ä Ö Ü ä ö ü ß.
-- This is a limited Latin character set, suitable for basic English and German words using the included characters.
-- Most punctuation and symbols are not currently included (including common marks such as comma, period, question mark and exclamation mark).
-- Additional languages and characters require further glyph development.
+- Letters: A–Z, a–z, Ä Ö Ü ä ö ü ß
+- Digits: 0–9
+- ASCII punctuation and symbols: `! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~`
+- Typographic punctuation: – — ‘ ’ ‚ “ ” „ … « » ‹ ›
+- Mathematical operators and symbols: `+ − = < > ± × ÷ ≠ ≤ ≥`, `°`, `€`
+- Space and no-break space
 
-Do not claim language or character support until it has been checked against the actual font files.
+This covers everyday English and German text. Accented letters beyond Ä Ö Ü, other currency symbols and further languages are not yet included.
+
+## Building from source
+
+The editable sources are the two UFO font sources in [`source/`](source/). To rebuild the fonts:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r source/requirements.txt
+.venv/bin/python source/scripts/build.py
+```
+
+See [`source/README.md`](source/README.md) for details.
 
 ## License
 
-InRainbowKids is intended to be released under the **SIL Open Font License, Version 1.1**. See [`OFL.txt`](OFL.txt).
-
-This package uses no Reserved Font Name declaration. Modified versions may retain the InRainbowKids name, subject to the OFL's other conditions. The copyright attribution is set to Yauheniya Varabyova; confirm that this accurately reflects ownership before publishing.
+In Rainbow Kids is released under the **SIL Open Font License, Version 1.1**. See [`OFL.txt`](OFL.txt). No Reserved Font Name is declared.
 
 ## Contributing
 
@@ -70,14 +83,14 @@ Contributions such as bug reports, glyph improvements, additional language cover
 
 Before submitting a font change, please:
 - Explain the change and the glyphs/styles affected.
-- Include source-file changes where possible.
+- Include source-file changes (UFO) where possible.
 - Test the generated font in common applications.
 - Ensure that contributions can be distributed under OFL 1.1.
 
 ## Credits
 
-Created and designed by **Yauheniya Varabyova**. See [`AUTHORS.txt`](AUTHORS.txt) for authorship and copyright information.
+Created and designed by **Yauheniya Varabyova**. See [`AUTHORS.txt`](AUTHORS.txt) for authorship information.
 
 ## Project status
 
-**Pre-release packaging template.** Replace all bracketed placeholders, add the actual font binaries and editable source files, verify metadata and character coverage, and test the fonts before making a public release.
+Version 1.0.0. See [`CHANGELOG.md`](CHANGELOG.md).
