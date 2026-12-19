@@ -41,11 +41,13 @@ from glyph_designs import (
     MARK_KIND,
     MARKS_DESIGN,
     NAMES,
+    PEN_SHIFT,
     TOP_OFFSET,
     TOP_REF,
     Glyph,
     arc_pts,
     design,
+    legacy_redesigns,
     line,
 )
 
@@ -317,6 +319,19 @@ def redesign_k(style, font):
 
 
 # ------------------------------------------------------------------ sources
+def redesign_legacy(style, font):
+    """Redraw A, 4 and 7 from centre-lines so that bars, stems and diagonals
+    meet on shared dots of one regular lattice (advance widths unchanged)."""
+    for cp, shape in legacy_redesigns().items():
+        gl = font[glyph_name(cp)]
+        if style == "Regular":
+            outline = regular_outline(shape, PEN_SHIFT)
+        else:
+            outline = tracing_outline(shape, 0)
+        gl.clearContours()
+        draw(outline, gl)
+
+
 def snap_axis_lines(glyph):
     """The supplied outlines contain segments that are off the vertical or
     horizontal by 1 unit; snap them so stems are exactly straight."""
@@ -538,6 +553,7 @@ def build(style, spec, designs, metrics, shared):
     # 1b. letters redrawn from centre-lines
     redesign_g(style, font)
     redesign_k(style, font)
+    redesign_legacy(style, font)
 
     # 1c. dotless i and j, capital sharp s (same shape as the supplied sharp s)
     add_dotless(font, "i", glyph_name(0x131), 0x131)

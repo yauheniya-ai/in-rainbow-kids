@@ -15,6 +15,8 @@
 - Complete GF Latin Core coverage (324 characters): 139 accented letters, Æ Œ Ð Þ Ø Ł Đ Ħ ı ȷ ẞ æ œ ð þ ø ł đ ħ, symbols ¢ £ ¥ § ¶ © ® ™ ª º ¡ ¿ · •, spacing and combining accents, dotted circle.
 - Added `mark` GPOS positioning, GDEF classes and a `ccmp` rule for dotless i / j under accents.
 - Redesigned `g` (straight stem, hook tail) and `k` (vertical stem, both arms from the stem).
+- Redrawn on one regular dot lattice (crossings are shared dots, no crowded
+  neighbours): `A`, `4`, `7`, `#`, `&` and `€`.
 - Added `gasp`, `prep` and `meta` tables; embedding is unrestricted (fsType 0).
 - Editable UFO sources and build scripts added; WOFF2 files provided.
 

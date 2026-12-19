@@ -172,6 +172,74 @@ def chevron(x_tip, y, h, w, left=True):
     return [P(a, tip), P(tip, b)]
 
 
+def _isect(p, q, r, s):
+    """Intersection of segments pq and rs: (t, u, point) or None."""
+    d1 = (q[0] - p[0], q[1] - p[1])
+    d2 = (s[0] - r[0], s[1] - r[1])
+    den = d1[0] * d2[1] - d1[1] * d2[0]
+    if abs(den) < 1e-9:
+        return None
+    t = ((r[0] - p[0]) * d2[1] - (r[1] - p[1]) * d2[0]) / den
+    u = ((r[0] - p[0]) * d1[1] - (r[1] - p[1]) * d1[0]) / den
+    if 0 <= t < 1 and 0 <= u < 1:
+        return t, u, (p[0] + d1[0] * t, p[1] + d1[1] * t)
+    return None
+
+
+def split_crossings(pts):
+    """Split a self-crossing polyline at its crossings, so that every crossing
+    is the end of two pieces (and therefore one shared Tracing dot)."""
+    cuts = []
+    for i in range(len(pts) - 1):
+        for j in range(i + 2, len(pts) - 1):
+            r = _isect(pts[i], pts[i + 1], pts[j], pts[j + 1])
+            if r:
+                t, u, pt = r
+                cuts += [(i + t, pt), (j + u, pt)]
+    cuts.sort(key=lambda c: c[0])
+    pieces, cur, last = [], [pts[0]], 0
+    for pos, pt in cuts:
+        k = int(pos)
+        cur += pts[last + 1:k + 1]
+        cur.append(pt)
+        pieces.append(cur)
+        cur, last = [pt], k
+    cur += pts[last + 1:]
+    pieces.append(cur)
+    return [_pc(p, False) for p in pieces]
+
+
+LATTICE = 93.75  # Tracing dot spacing
+PEN_SHIFT = 9    # Regular centre-lines of the supplied glyphs are 9 units right of the dots
+
+
+def legacy_redesigns():
+    """Centre-lines (Tracing coordinates) of supplied glyphs whose dot lattice
+    was irregular: {codepoint: Glyph}. Every crossing is a shared dot."""
+    g = {}
+    # A: legs on the 93.75 lattice, cross bar through the dots at y = 3 * 93.75
+    yb = 3 * LATTICE
+    xl, xr = 18 + 225 * yb / 750, 468 - 225 * yb / 750
+    g[0x41] = Glyph([
+        line(18, 0, 243, 750, n=8),
+        line(243, 750, 468, 0, n=8),
+        line(xl, yb, xr, yb, n=3),
+    ])
+    # 4: bar and stem cross in one shared dot, all on the same lattice
+    g[0x34] = Glyph([
+        line(273, 750, 18, yb, n=6),
+        line(18, yb, 408, yb, n=4),
+        line(310.5, 0, 310.5, 5 * LATTICE, n=5),
+    ])
+    # 7: the middle bar passes through the dot of the diagonal at y = 375
+    g[0x37] = Glyph([
+        line(18, 750, 393, 750, n=4),
+        line(393, 750, 138, 0, n=8),
+        line(265.5 - 2 * LATTICE, 375, 265.5 + LATTICE, 375, n=3),
+    ])
+    return g
+
+
 # --------------------------------------------------------------------- glyphs
 def design():
     """Return {codepoint: Glyph}."""
@@ -180,13 +248,16 @@ def design():
     # ASCII punctuation and symbols --------------------------------------
     g[0x21] = Glyph([line(0, CAP, 0, 215)], [dot(0, 14, 0)])  # !
     g[0x22] = Glyph([line(0, CAP, 0, 570), line(130, CAP, 130, 570)])  # "
+    # '#': slanted stems on the dot lattice, the two bars cross them exactly
+    # on stem dots (y = 2 and 5 lattice steps)
+    slant = 60 / 750
+    hb = []
+    for y in (2 * LATTICE, 5 * LATTICE):
+        xl = 110 + slant * y
+        hb.append(line(xl - LATTICE, y, xl + 2 * LATTICE + LATTICE, y, n=4))
     g[0x23] = Glyph(  # #
-        [
-            line(0, 240, 420, 240),
-            line(0, 510, 420, 510),
-            line(170, CAP, 110, 0),
-            line(340, CAP, 280, 0),
-        ]
+        [line(110, 0, 170, CAP, n=8), line(297.5, 0, 357.5, CAP, n=8)] + hb,
+        mind=45,
     )
     g[0x24] = Glyph(  # $
         [
@@ -203,7 +274,8 @@ def design():
         (300, 690), (290, 560), (220, 440), (140, 330), (60, 210), (75, 80),
         (180, 0), (300, 30), (390, 130), (440, 250),
     )
-    g[0x26] = Glyph([amp])  # &
+    # the crossings of the ampersand are shared dots (no crowded neighbours)
+    g[0x26] = Glyph(split_crossings(amp[0]), mind=45)  # &
     g[0x27] = Glyph([line(0, CAP, 0, 570)])  # '
     paren = arc(140, 325, 140, 480, 105, 255)
     g[0x28] = Glyph([paren])  # (
@@ -289,12 +361,19 @@ def design():
     )  # »
 
     # Currency, units and operators ------------------------------------
+    # euro: two bars at 375 +/- one lattice step; the arc has a dot exactly
+    # where each bar crosses it and one dot in between
+    eb = math.degrees(math.asin(LATTICE / 375))
+    xc = 215 + 210 * math.cos(math.radians(180 - eb))
     g[0x20AC] = Glyph(  # euro
         [
-            arc(215, 375, 210, 375, 40, 320),
-            line(-40, 455, 280, 455),
-            line(-40, 300, 280, 300),
-        ]
+            arc(215, 375, 210, 375, 40, 180 - eb),
+            arc(215, 375, 210, 375, 180 - eb, 180 + eb, n=2),
+            arc(215, 375, 210, 375, 180 + eb, 320),
+            line(xc - LATTICE, 375 + LATTICE, xc + 3 * LATTICE, 375 + LATTICE, n=4),
+            line(xc - LATTICE, 375 - LATTICE, xc + 3 * LATTICE, 375 - LATTICE, n=4),
+        ],
+        mind=45,
     )
     g[0xB0] = Glyph([ring(70, 680, 70)])  # degree
     g[0xD7] = Glyph(  # multiply
