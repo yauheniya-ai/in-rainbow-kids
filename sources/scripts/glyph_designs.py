@@ -210,32 +210,45 @@ def split_crossings(pts):
 
 
 LATTICE = 93.75  # Tracing dot spacing
-PEN_SHIFT = 9    # Regular centre-lines of the supplied glyphs are 9 units right of the dots
+CL = 97  # centre-line of the left stem of every capital (side bearing 79 / 70)
 
 
 def legacy_redesigns():
-    """Centre-lines (Tracing coordinates) of supplied glyphs whose dot lattice
-    was irregular: {codepoint: Glyph}. Every crossing is a shared dot."""
+    """Centre-lines (final glyph coordinates, left stem at x = CL) of supplied
+    glyphs whose dot lattice or spacing was irregular: {codepoint: Glyph}.
+    Every crossing is a shared dot."""
     g = {}
     # A: legs on the 93.75 lattice, cross bar through the dots at y = 3 * 93.75
     yb = 3 * LATTICE
-    xl, xr = 18 + 225 * yb / 750, 468 - 225 * yb / 750
+    xl, xr = CL + 225 * yb / 750, CL + 450 - 225 * yb / 750
     g[0x41] = Glyph([
-        line(18, 0, 243, 750, n=8),
-        line(243, 750, 468, 0, n=8),
+        line(CL, 0, CL + 225, 750, n=8),
+        line(CL + 225, 750, CL + 450, 0, n=8),
         line(xl, yb, xr, yb, n=3),
     ])
     # 4: bar and stem cross in one shared dot, all on the same lattice
     g[0x34] = Glyph([
-        line(273, 750, 18, yb, n=6),
-        line(18, yb, 408, yb, n=4),
-        line(310.5, 0, 310.5, 5 * LATTICE, n=5),
+        line(CL + 255, 750, CL, yb, n=6),
+        line(CL, yb, CL + 390, yb, n=4),
+        line(CL + 292.5, 0, CL + 292.5, 5 * LATTICE, n=5),
     ])
     # 7: the middle bar passes through the dot of the diagonal at y = 375
     g[0x37] = Glyph([
-        line(18, 750, 393, 750, n=4),
-        line(393, 750, 138, 0, n=8),
-        line(265.5 - 2 * LATTICE, 375, 265.5 + LATTICE, 375, n=3),
+        line(CL, 750, CL + 375, 750, n=4),
+        line(CL + 375, 750, CL + 120, 0, n=8),
+        line(CL + 247.5 - 2 * LATTICE, 375, CL + 247.5 + LATTICE, 375, n=3),
+    ])
+    return g
+
+
+def tracing_redesigns():
+    """Tracing-only redesigns: {codepoint: Glyph}."""
+    g = {}
+    # X: both diagonals have 8 equal steps (y on the 93.75 lattice), so they
+    # meet in one shared dot exactly in the middle of the glyph
+    g[0x58] = Glyph([
+        line(CL, 750, CL + 375, 0, n=8),
+        line(CL + 375, 750, CL, 0, n=8),
     ])
     return g
 

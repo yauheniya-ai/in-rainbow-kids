@@ -41,13 +41,13 @@ from glyph_designs import (
     MARK_KIND,
     MARKS_DESIGN,
     NAMES,
-    PEN_SHIFT,
     TOP_OFFSET,
     TOP_REF,
     Glyph,
     arc_pts,
     design,
     legacy_redesigns,
+    tracing_redesigns,
     line,
 )
 
@@ -320,12 +320,16 @@ def redesign_k(style, font):
 
 # ------------------------------------------------------------------ sources
 def redesign_legacy(style, font):
-    """Redraw A, 4 and 7 from centre-lines so that bars, stems and diagonals
-    meet on shared dots of one regular lattice (advance widths unchanged)."""
-    for cp, shape in legacy_redesigns().items():
+    """Redraw A, 4 and 7 (and the Tracing X) from centre-lines so that bars,
+    stems and diagonals meet on shared dots of one regular lattice, with the
+    same side bearings as the other capitals (advance widths unchanged)."""
+    shapes = dict(legacy_redesigns())
+    if style != "Regular":
+        shapes.update(tracing_redesigns())
+    for cp, shape in shapes.items():
         gl = font[glyph_name(cp)]
         if style == "Regular":
-            outline = regular_outline(shape, PEN_SHIFT)
+            outline = regular_outline(shape, 0)
         else:
             outline = tracing_outline(shape, 0)
         gl.clearContours()
@@ -355,7 +359,7 @@ def font_info(font, family):
     i.ascender, i.descender = ASCENDER, DESCENDER
     i.xHeight, i.capHeight = 450, 750
     i.italicAngle = 0
-    i.versionMajor, i.versionMinor = 1, 0
+    i.versionMajor, i.versionMinor = 1, 1
     i.copyright = COPYRIGHT
     i.openTypeNameDesigner = "Yauheniya Varabyova"
     i.openTypeNameDescription = (
@@ -363,7 +367,7 @@ def font_info(font, family):
     )
     i.openTypeNameLicense = LICENSE
     i.openTypeNameLicenseURL = "https://openfontlicense.org"
-    i.openTypeNameVersion = "Version 1.000"
+    i.openTypeNameVersion = "Version 1.001"
     i.openTypeHeadCreated = "2026/12/19 00:00:00"
     i.openTypeHheaAscender, i.openTypeHheaDescender, i.openTypeHheaLineGap = ASCENDER, DESCENDER, 0
     i.openTypeOS2TypoAscender, i.openTypeOS2TypoDescender, i.openTypeOS2TypoLineGap = (
