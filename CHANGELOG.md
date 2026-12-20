@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 — 2026-12-20
+
+- Fixed spacing of `A`, `4` and `7` (and all `A` variants: `Ä À Á Â Ã Å Ā Ą`): the
+  outlines sat 70–79 units too far left in their advance, leaving a gap after the
+  letter (e.g. "WEIHNA CHTEN"). Side bearings now match the other capitals.
+- Tracing `X` redrawn: both diagonals have 8 equal steps and meet in a single
+  shared dot exactly in the middle (like the lowercase `x`).
+- Added `sources/scripts/make_test_image.py` (visual test sheet).
+
 ## 1.0.0 — 2026-12-19
 
 - First release.

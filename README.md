@@ -106,4 +106,4 @@ Created and designed by **Yauheniya Varabyova** (type design, font engineering a
 
 ## Project status
 
-Version 1.0.0. See [`CHANGELOG.md`](CHANGELOG.md).
+Version 1.0.1. See [`CHANGELOG.md`](CHANGELOG.md).
