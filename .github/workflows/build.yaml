@@ -24,7 +24,14 @@ jobs:
       - name: Font Bakery (Google Fonts profile)
         run: |
           mkdir -p qa
-          fontbakery check-googlefonts --no-progress -l WARN --html qa/fontbakery-report.html fonts/ttf/*.ttf
+          # Each font is its own family, so check them separately.
+          status=0
+          for font in fonts/ttf/*.ttf; do
+            name=$(basename "$font" .ttf)
+            fontbakery check-googlefonts --no-progress -l WARN \
+              --html "qa/${name}-report.html" "$font" || status=1
+          done
+          exit $status
 
       - uses: actions/upload-artifact@v4
         if: always()
