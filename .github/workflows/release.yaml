@@ -1,0 +1,70 @@
+name: Release
+
+# Publishes a GitHub Release (TTFs, WOFF2s, zip, notes from CHANGELOG.md)
+# whenever a version tag is pushed:
+#
+#   git tag -a v1.0.2 -m "In Rainbow Kids 1.0.2" && git push origin v1.0.2
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches VERSION
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          file="$(tr -d '[:space:]' < VERSION)"
+          if [ "$tag" != "$file" ]; then
+            echo "Tag v$tag does not match VERSION ($file)"; exit 1
+          fi
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          awk -v v="$tag" '
+            /^## / { if (found) exit; if (index($0, "## " v " ")) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "No CHANGELOG.md entry for $tag"; exit 1
+          fi
+          cat notes.md
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Font Bakery (Google Fonts profile) on the committed fonts
+        run: |
+          status=0
+          for font in fonts/ttf/*.ttf; do
+            fontbakery check-googlefonts --no-progress -l FAIL "$font" || status=1
+          done
+          exit $status
+
+      - name: Package
+        run: |
+          name="InRainbowKids-${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          zip -r "dist/${name}.zip" fonts/ttf fonts/webfonts OFL.txt README.md
+          cp fonts/ttf/*.ttf dist/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file notes.md \
+            --verify-tag
