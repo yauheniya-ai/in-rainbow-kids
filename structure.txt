@@ -1,7 +1,10 @@
 in-rainbow-kids/
 ├── .github/workflows/build.yaml   CI: build + Font Bakery (Google Fonts profile)
 ├── documentation/
-│   └── in-rainbow-kids.png        README image (760 x 506)
+│   ├── in-rainbow-kids.png        README image (760 x 506)
+│   ├── test-frohe-weihnachten.png spacing test sheet
+│   ├── test-kerning.png           kerning example, without / with kern
+│   └── test-overshoot.png         overshoot example, without / with
 ├── fonts/
 │   ├── ttf/
 │   │   ├── InRainbowKids-Regular.ttf
@@ -13,7 +16,9 @@ in-rainbow-kids/
 ├── sources/
 │   ├── InRainbowKids-Regular.ufo
 │   ├── InRainbowKidsTracing-Regular.ufo
-│   ├── scripts/            build.py, make_sources.py, glyph_designs.py, make_readme_image.py
+│   ├── scripts/            build.py, make_sources.py, glyph_designs.py, make_readme_image.py,
+│   │                       make_test_image.py, make_kerning_image.py, overshoot.py,
+│   │                       make_overshoot_image.py
 │   ├── legacy/             original TTFs
 │   ├── build.sh
 │   ├── config.yaml

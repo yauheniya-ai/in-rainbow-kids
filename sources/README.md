@@ -10,7 +10,11 @@ Editable sources and build tooling.
 | `build.sh` | One-command wrapper around `scripts/build.py` |
 | `scripts/make_sources.py` | Generator that creates both UFOs from `legacy/` and the centre-line designs |
 | `scripts/glyph_designs.py` | Centre-line designs of the generated glyphs (punctuation, symbols, operators, accents) |
+| `scripts/overshoot.py` | Which curves and apexes overshoot, and by how much |
+| `scripts/make_overshoot_image.py` | Renders `documentation/test-overshoot.png` (seven coloured lines, without / with overshoot) |
 | `scripts/make_readme_image.py` | Renders `documentation/in-rainbow-kids.png` from the built fonts |
+| `scripts/make_test_image.py` | Renders the spacing test sheet `documentation/test-frohe-weihnachten.png` |
+| `scripts/make_kerning_image.py` | Renders `documentation/test-kerning.png` (seven coloured lines, without / with kerning) |
 | `legacy/` | The original TTFs the first UFOs were imported from |
 | `config.yaml` | gftools-builder configuration (tested: `gftools builder sources/config.yaml` builds both fonts and they pass Font Bakery) |
 
@@ -30,6 +34,7 @@ python3 -m venv .venv
 
 Letters are monoline: the Regular style is a 54 unit round pen on a centre-line; the Tracing style is a row of 36 unit dots on the same centre-line, spaced about 94 units apart.
 Vertical centre-line positions: baseline 0, x-height 450, cap height 750.
+Round and pointed forms overshoot these by 10 units (`scripts/overshoot.py`).
 The generated punctuation follows the same construction.
 
 ## Editing

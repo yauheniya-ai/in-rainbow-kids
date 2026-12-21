@@ -33,6 +33,7 @@ from fontTools.pens.basePen import BasePen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
+import overshoot
 from glyph_designs import (
     BOTTOM_OFFSET,
     COMBINING,
@@ -94,6 +95,32 @@ STYLES = {  # Regular first: it determines the advance widths of both styles
         ufo="InRainbowKidsTracing-Regular.ufo",
     ),
 }
+
+# Pair kerning. Every glyph has the same 70 unit side bearings, which is too
+# loose where the left letter is open on the right below its top stroke:
+# the T bar and the arm of the r overhang the space under them.
+# (left letters, right letters, kern value); letters stand for the base letter
+# and all its accented forms.
+KERN = (
+    # capitals and f whose bar / arms overhang the letter that follows
+    ("T", "aceogsdq", -150),
+    ("T", "mnprzuvwxyij", -140),
+    ("Y", "aceogsdq", -160),
+    ("Y", "mnprzuvwxy", -120),
+    ("V", "aceogsdq", -105),
+    ("V", "mnprzuvwxyz", -55),
+    ("W", "aceogsdq", -80),
+    ("W", "mnprzuvwxyz", -40),
+    ("F", "aceogsdq", -55),
+    ("F", "mnprzuvwxyz", -20),
+    ("P", "aceogdq", -70),
+    ("f", "aceogq", -90),
+    ("f", "mnprsuvwxyz", -30),
+    # lowercase with a raised arm or diagonals
+    ("r", "aceogdq", -60),
+    ("r", "mnprsuvwxyz", -10),
+    ("vwy", "aceogsdq", -30),
+)
 
 # glyph names of marks that exist only to build other glyphs
 HELPERS = {
@@ -359,7 +386,7 @@ def font_info(font, family):
     i.ascender, i.descender = ASCENDER, DESCENDER
     i.xHeight, i.capHeight = 450, 750
     i.italicAngle = 0
-    i.versionMajor, i.versionMinor = 1, 1
+    i.versionMajor, i.versionMinor = 1, 2
     i.copyright = COPYRIGHT
     i.openTypeNameDesigner = "Yauheniya Varabyova"
     i.openTypeNameDescription = (
@@ -367,7 +394,7 @@ def font_info(font, family):
     )
     i.openTypeNameLicense = LICENSE
     i.openTypeNameLicenseURL = "https://openfontlicense.org"
-    i.openTypeNameVersion = "Version 1.001"
+    i.openTypeNameVersion = "Version 1.002"
     i.openTypeHeadCreated = "2026/12/19 00:00:00"
     i.openTypeHheaAscender, i.openTypeHheaDescender, i.openTypeHheaLineGap = ASCENDER, DESCENDER, 0
     i.openTypeOS2TypoAscender, i.openTypeOS2TypoDescender, i.openTypeOS2TypoLineGap = (
@@ -481,8 +508,31 @@ def add_marks(style, font):
     return [n for _, n, _ in todo]
 
 
+def kern_feature(font):
+    """GPOS kern feature from KERN; a letter stands for itself and its
+    precomposed accented forms."""
+    def forms(letters):
+        found = []
+        for name in font.keys():
+            uni = font[name].unicodes
+            if not uni:
+                continue
+            decomposed = unicodedata.normalize("NFD", chr(uni[0]))
+            if decomposed[0] in letters:
+                found.append((uni[0], name))
+        return [n for _, n in sorted(found)]
+
+    lines = []
+    for i, (left, right, value) in enumerate(KERN):
+        lines.append(f"    @K{i}_L = [{' '.join(forms(left))}];")
+        lines.append(f"    @K{i}_R = [{' '.join(forms(right))}];")
+    pairs = [f"    pos @K{i}_L @K{i}_R {v};" for i, (_, _, v) in enumerate(KERN)]
+    return "feature kern {\n" + "\n".join(lines + pairs) + "\n} kern;\n"
+
+
 def composite_spec(cp):
     """(base glyph, mark design) of a precomposed letter."""
+
     base_cp, mark_cp = (int(x, 16) for x in unicodedata.decomposition(chr(cp)).split())
     base, mark = chr(base_cp), COMBINING[mark_cp]
     base_name = glyph_name(base_cp)
@@ -558,6 +608,10 @@ def build(style, spec, designs, metrics, shared):
     redesign_g(style, font)
     redesign_k(style, font)
     redesign_legacy(style, font)
+    # curves and apexes reach past the flat letters; done before any glyph is
+    # derived from these, so that the derived ones inherit it
+    for ch, bumps in overshoot.LETTERS.items():
+        overshoot.apply(style, font[glyph_name(ord(ch))], bumps)
 
     # 1c. dotless i and j, capital sharp s (same shape as the supplied sharp s)
     add_dotless(font, "i", glyph_name(0x131), 0x131)
@@ -576,6 +630,7 @@ def build(style, spec, designs, metrics, shared):
         gl.unicodes = [cp]
         g = designs[cp]
         draw(regular_outline(g, dx) if style == "Regular" else tracing_outline(g, dx, ()), gl)
+        overshoot.apply(style, gl, overshoot.DESIGNS.get(chr(cp), []), dx)
 
     # 3. supplied letters plus extra strokes (stroked D, H, L, O ...)
     for cp, (base, extra) in sorted(EXTRAS.items()):
@@ -618,7 +673,7 @@ def build(style, spec, designs, metrics, shared):
         f"    sub j' @TopMarks by {glyph_name(0x237)};\n"
         f"    sub {glyph_name(0x12F)}' @TopMarks by iogonek.dotless;\n"
         "} ccmp;\n"
-    )
+    ) + kern_feature(font)
 
     out = SOURCE / spec["ufo"]
     if out.exists():
