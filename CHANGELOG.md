@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.2 — 2026-12-22
+
+- Added overshoot: round and pointed forms now reach 10 units past the flat
+  letters at the baseline, x-height, cap height and descender (`O C G S o c e s`,
+  bowls, shoulders, `A V W v w`, round figures and symbols, and the letters
+  derived from them), so they no longer look smaller. Flat edges, stems, stroke
+  ends and advance widths are unchanged, and Regular and Tracing move together.
+  Settings are in `sources/scripts/overshoot.py`.
+- Added `sources/scripts/make_overshoot_image.py` and
+  `documentation/test-overshoot.png` (seven coloured lines, without / with
+  overshoot).
+- Added pair kerning (`kern` feature) for letters whose bar, arms or diagonals
+  overhang the letter that follows: `T Y V W F P` before lowercase letters (`Ta
+  Ye Vo Wa Fe Po …`) and `f r v w y` before lowercase letters (`fa re ya …`),
+  including accented forms. The uniform 70 unit side bearings looked too loose
+  there. Kern values are set in `KERN` in `sources/scripts/make_sources.py` and
+  were checked so that no kerned pair comes closer than the normal letter gap.
+- Added `sources/scripts/make_kerning_image.py` and
+  `documentation/test-kerning.png` (seven coloured lines, without / with kerning).
+- Regenerated the README image.
+
+
 ## 1.0.1 — 2026-12-20
 
 - Fixed spacing of `A`, `4` and `7` (and all `A` variants: `Ä À Á Â Ã Å Ā Ą`): the
