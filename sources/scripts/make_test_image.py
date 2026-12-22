@@ -22,7 +22,9 @@ LINES = [
 ]
 SIZE = 150
 MARGIN = 60
-BG, INK, LABEL = (255, 252, 247), (30, 30, 30), (140, 140, 140)
+BG, LABEL = "#1d4ed8", "#ffffff"  # blue-700, white
+# one colour per line: red-500, orange-500, yellow-500, green-500
+INKS = ["#ef4444", "#f97316", "#eab308", "#22c55e"]
 
 
 def main():
@@ -43,9 +45,9 @@ def main():
         draw.text((MARGIN, y), label, fill=LABEL, font=label_font)
         y += 40
         font = ImageFont.truetype(str(path), SIZE)
-        for text in LINES:
+        for text, ink in zip(LINES, INKS):
             y += int(SIZE * 0.95)
-            draw.text((MARGIN, y), text, font=font, fill=INK, anchor="ls")
+            draw.text((MARGIN, y), text, font=font, fill=ink, anchor="ls")
             y += line_h - int(SIZE * 0.95)
         y += 40
     img.save(OUT, optimize=True)
